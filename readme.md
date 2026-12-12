@@ -95,6 +95,8 @@ Explore full docs in the [📖 LPS Docs Repo](https://github.com/mohaidr/lps-doc
 
 ### Key Sections:
 - [GUI Workspace](articles/20.GUI.md) - Create tests, preview staged workloads, configure settings, and review runs in the browser
+- [Multiple Requests in One Iteration](concepts/2.Iterations.md#ordered-pages) - Build an ordered sequence of HTTP requests
+- [Capture and Reuse Responses](articles/15.Capture.md#example-chain-three-pages-in-one-iteration) - A runnable JSONPlaceholder and Postman Echo example passing captured data through headers, a JSON body, and a query string
 - [Distributed Worker Testing](articles/9.DistributedLoadTesting.md) - New and legacy workflows, multi-machine commands, master port compatibility, and worker endpoint setup
 - [Grafana Integration](grafana-integration.md) - Dashboard templates, InfluxDB configuration, and access from other devices
 - 🧾 [Commands](https://github.com/mohaidr/lps-docs/blob/main/articles/1.Commands.md)
