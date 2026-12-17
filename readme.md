@@ -10,6 +10,12 @@ Welcome to the **LPS Tool** – your ultimate companion for **Load**, **Performa
 - 📊 Helps evaluate system **scalability**, **endurance**, and **resilience**
 - ⚙️ Empowers developers and QA engineers with powerful testing scenarios
 
+### New in LPS 3.0.7.3
+
+Build multi-request user journeys with ordered pages, edit and test them in the
+updated Workspace, and inspect what each request sends and receives.
+See the [3.0.7.3 release notes](release-v3.0.7.3.md) for highlights and upgrade notes.
+
 ---
 
 # 💻 Installation Guide
@@ -95,7 +101,7 @@ Explore full docs in the [📖 LPS Docs Repo](https://github.com/mohaidr/lps-doc
 
 ### Key Sections:
 - [GUI Workspace](articles/20.GUI.md) - Edit plans, test ordered page sequences, inspect resolved requests and responses, configure workloads, and review runs in the browser
-- [Multiple Requests in One Iteration](concepts/2.Iterations.md#ordered-pages) - Build an ordered sequence of HTTP requests
+- [Multiple Requests in One Iteration](concepts/2.Iterations.md#ordered-pages) - Build an ordered sequence of HTTP requests (LPS 3.0.7.3 or later)
 - [Capture and Reuse Responses](articles/15.Capture.md#example-chain-three-pages-in-one-iteration) - A runnable JSONPlaceholder and HTTPBin example passing captured data through headers, a JSON body, and a query string
 - [Distributed Worker Testing](articles/9.DistributedLoadTesting.md) - New and legacy workflows, multi-machine commands, master port compatibility, and worker endpoint setup
 - [Grafana Integration](grafana-integration.md) - Dashboard templates, InfluxDB configuration, and access from other devices
