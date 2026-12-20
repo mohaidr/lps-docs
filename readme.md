@@ -14,7 +14,7 @@ Welcome to the **LPS Tool** – your ultimate companion for **Load**, **Performa
 
 Build multi-request user journeys with ordered pages, edit and test them in the
 updated Workspace, and inspect what each request sends and receives.
-See the [3.0.7.3 release notes](https://github.com/mohaidr/LPS/releases/v3.0.7.3) for highlights and upgrade notes.
+See the [v3.0.7.3 release notes](https://github.com/mohaidr/LPS/releases/tag/v3.0.7.3) for highlights and upgrade notes.
 
 ---
 
