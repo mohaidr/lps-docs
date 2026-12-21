@@ -113,14 +113,12 @@ Explore full docs in the [📖 LPS Docs Repo](https://github.com/mohaidr/lps-doc
 - 🔄 [Migration Guide](https://github.com/mohaidr/lps-docs/blob/main/articles/10.MigrationGuide.md) - Upgrading from v3.0.2.5 to v3.0.2.6+
 
 
-# 🚨 Important Notice
+## Version compatibility
 
-> **⚠️ Warning:** This documentation applies **only** to **version 2.0_Preview** and above of the **LPS Tool**.
-> For earlier versions, please visit the [`readme.md`](https://github.com/mohaidr/lps/tree/main/Version) in each version's directory.
-> 
-> ⚠️ **Note:** Version **2.x is NOT backward compatible** with 1.x.
+These guides cover LPS 2.0_Preview and later. LPS 2.x is not backward compatible with 1.x.
 
-> **🔄 Breaking Change in v3.0.2.6:** The `failureCriteria` and old `terminationRules` formats have been **permanently removed**. The last version supporting the old format was **v3.0.2.5**. See the [Migration Guide](https://github.com/mohaidr/lps-docs/blob/main/articles/10.MigrationGuide.md) for details on the new `failureRules` and `terminationRules` inline metric expression format.
+When upgrading plans from 3.0.2.5 or earlier, use the [Migration Guide](https://github.com/mohaidr/lps-docs/blob/main/articles/10.MigrationGuide.md)
+to replace `failureCriteria` and the old `terminationRules` format with inline metric expressions.
 
 ---
 
