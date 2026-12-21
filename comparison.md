@@ -1,412 +1,187 @@
-# LPS Tool vs. Major Load Testing Tools: Feature Comparison
-
-*Last Updated: November 20, 2025*
-
-This document provides an unbiased, comprehensive comparison between LPS Tool and established load testing solutions in the market. The analysis is based on documented features, capabilities, and practical use cases.
-
----
-
-## Tools Included in Comparison
-
-1. **LPS Tool** (v3.0+)
-2. **Apache JMeter** (5.x)
-3. **Gatling** (Enterprise/Open Source)
-4. **K6** (Grafana k6)
-5. **Locust** (Python-based)
-6. **Artillery** (Node.js-based)
-
----
-
-## Feature Comparison Matrix
-
-### 1. **Core Testing Capabilities**
-
-| Feature | LPS | JMeter | Gatling | K6 | Locust | Artillery |
-|---------|-----|--------|---------|-----|--------|-----------|
-| HTTP/HTTPS Support | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| HTTP/1.1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| HTTP/2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| HTTP/2 Cleartext (H2C) | ✅ | ⚠️ Limited | ⚠️ Limited | ❌ | ❌ | ❌ |
-| WebSocket | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| gRPC | ❌ | ⚠️ Plugin | ✅ | ✅ | ⚠️ Plugin | ⚠️ Plugin |
-| GraphQL | ⚠️ Via HTTP | ✅ | ✅ | ✅ | ✅ | ✅ |
-| SOAP/XML | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-
-**Winner**: Tie between JMeter, Gatling, and K6 for protocol coverage.
-
----
-
-### 2. **Test Design & Configuration**
-
-| Feature | LPS | JMeter | Gatling | K6 | Locust | Artillery |
-|---------|-----|--------|---------|-----|--------|-----------|
-| Configuration Format | YAML/CLI | GUI/XML | Scala Code | JavaScript | Python Code | YAML/JS |
-| No-Code Testing | ✅ Full | ✅ GUI | ❌ | ❌ | ❌ | ✅ YAML |
-| Scripting Language | N/A | Java/Groovy | Scala | JavaScript | Python | JavaScript |
-| Version Control Friendly | ✅ | ⚠️ XML | ✅ | ✅ | ✅ | ✅ |
-| Learning Curve | Low | Medium-High | High | Medium | Low-Medium | Low |
-| Built-in Variables | ✅ 15+ methods | ✅ | ✅ | ✅ | ✅ | ✅ |
-| External Data (CSV/JSON) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Environment Management | ✅ Native | ⚠️ Manual | ⚠️ Manual | ⚠️ Manual | ⚠️ Manual | ✅ |
-
-**Winner**: **LPS** for ease of use and no-code capability; Locust/K6 for developer flexibility.
-
----
-
-### 3. **Load Pattern Control**
-
-| Feature | LPS | JMeter | Gatling | K6 | Locust | Artillery |
-|---------|-----|--------|---------|-----|--------|-----------|
-| Fixed Request Count | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Duration-Based | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Burst + Cooldown | ✅ Native | ⚠️ Complex | ⚠️ Custom | ⚠️ Custom | ⚠️ Custom | ⚠️ Custom |
-| Gradual Ramp-Up | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Staggered Client Arrival | ✅ Native | ⚠️ Threads | ✅ | ⚠️ Custom | ⚠️ Custom | ✅ |
-| Sequential Workflows | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Parallel Iterations | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Multiple Test Phases | ✅ Rounds | ⚠️ Thread Groups | ✅ Scenarios | ✅ Scenarios | ⚠️ Tasks | ✅ Phases |
-
-**Winner**: **LPS** for native burst+cooldown patterns and intuitive phase management.
-
----
-
-### 4. **Advanced Flow Control**
-
-| Feature | LPS | JMeter | Gatling | K6 | Locust | Artillery |
-|---------|-----|--------|---------|-----|--------|-----------|
-| Conditional Execution | ✅ skipIf | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Response Capture | ✅ Native | ✅ | ✅ | ✅ | ✅ | ✅ |
-| JSONPath/XPath | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Regex Extraction | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Variable Scoping | ✅ Session/Global | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Correlation | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Dynamic Data Generation | ✅ 15+ methods | ⚠️ Functions | ⚠️ Code | ⚠️ Code | ⚠️ Code | ⚠️ Limited |
-
-**Winner**: Tie - all tools support flow control, but **LPS** offers more built-in methods.
-
----
-
-### 5. **Intelligent Test Control**
-
-| Feature | LPS | JMeter | Gatling | K6 | Locust | Artillery |
-|---------|-----|--------|---------|-----|--------|-----------|
-| Real-Time Termination Rules | ✅ Native | ❌ | ❌ | ⚠️ Thresholds | ❌ | ⚠️ Checks |
-| Grace Period Support | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Post-Test Failure Criteria | ✅ | ✅ Assertions | ✅ Assertions | ✅ Thresholds | ✅ | ✅ Expectations |
-| Error Rate Monitoring | ✅ Real-time | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Latency Thresholds | ✅ P90/P50/P10 | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Custom Status Code Rules | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-
-**Winner**: **LPS** for native real-time termination with grace periods.
-
----
-
-### 6. **Agent (client) Resource Management**
-
-| Feature | LPS | JMeter | Gatling | K6 | Locust | Artillery |
-|---------|-----|--------|---------|-----|--------|-----------|
-| Watchdog/Auto-Pause | ✅ Native | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Memory Monitoring | ✅ | ⚠️ Manual | ⚠️ Manual | ⚠️ Manual | ⚠️ Manual | ⚠️ Manual |
-| CPU Monitoring | ✅ | ⚠️ Manual | ⚠️ Manual | ⚠️ Manual | ⚠️ Manual | ⚠️ Manual |
-| Connection Pooling Control | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Auto-Resume | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Max Cooling Period | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-
-**Winner**: **LPS** - unique feature set for self-managing resource constraints.
-
----
-
-### 7. **Metrics & Reporting**
-
-| Feature | LPS | JMeter | Gatling | K6 | Locust | Artillery |
-|---------|-----|--------|---------|-----|--------|-----------|
-| Real-Time Dashboard | ✅ Built-in | ⚠️ Plugins | ✅ | ✅ | ✅ Web UI | ⚠️ Plugin |
-| Response Time (P90/P50/P10) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Throughput Metrics | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Error Rate | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| TCP/TLS Handshake Time | ✅ | ✅ | ✅ | ✅ | ⚠️ | ⚠️ |
-| TTFB (Time to First Byte) | ✅ | ✅ | ✅ | ✅ | ⚠️ | ⚠️ |
-| Per-Iteration Metrics | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Metrics Access in Tests | ✅ ${Metrics.*} | ⚠️ Limited | ❌ | ⚠️ Limited | ❌ | ❌ |
-| HTML Reports | ⚠️ PDF | ✅ | ✅ Excellent | ✅ | ✅ | ✅ |
-| JSON/CSV Export | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ |
-
-**Winner**: **Gatling** for reporting quality; **LPS** for real-time metric access within tests.
-
----
-
-### 8. **Distributed Testing**
-
-| Feature | LPS | JMeter | Gatling | K6 | Locust | Artillery |
-|---------|-----|--------|---------|-----|--------|-----------|
-| Distributed Mode | ✅ Native | ✅ Mature | ✅ Enterprise | ✅ Cloud | ✅ Native | ✅ Cloud |
-| Master-Worker Architecture | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Aggregated Metrics | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Auto Worker Discovery | ❌ | ❌ | ⚠️ Enterprise | ⚠️ Cloud | ⚠️ | ⚠️ Cloud |
-| Cloud Integration | ⚠️ Self-hosted | ⚠️ Plugins | ✅ Enterprise | ✅ Native | ⚠️ | ✅ |
-
-**Winner**: **K6** for managed cloud services; **LPS** for self-hosted cloud-friendly distributed testing; JMeter for mature self-hosted.
-
----
-
-### 9. **CI/CD Integration**
-
-| Feature | LPS | JMeter | Gatling | K6 | Locust | Artillery |
-|---------|-----|--------|---------|-----|-----------|-----------|
-| Command-Line Interface | ✅ Excellent | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Exit Codes on Failure | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Docker Support | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Jenkins/GitLab CI | ✅ | ✅ Mature | ✅ | ✅ | ✅ | ✅ |
-| Headless Execution | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Cloud-Friendly | ✅ Native | ⚠️ Plugins | ✅ Enterprise | ✅ Native | ✅ | ✅ |
-
-**Winner**: **LPS** and **K6** for excellent CLI and cloud-ready architecture; JMeter/Gatling for mature CI/CD ecosystems.
-
----
-
-### 10. **Platform & Ecosystem**
-
-| Feature | LPS | JMeter | Gatling | K6 | Locust | Artillery |
-|---------|-----|--------|---------|-----|--------|-----------|
-| Cross-Platform | ✅ .NET 8 | ✅ Java | ✅ JVM | ✅ Go | ✅ Python | ✅ Node.js |
-| Open Source | ✅ | ✅ | ✅ OSS/Ent | ✅ OSS/Cloud | ✅ | ✅ |
-| Community Size | Small | Very Large | Large | Large | Large | Medium |
-| Plugin Ecosystem | ❌ | ✅ Extensive | ⚠️ Limited | ⚠️ Extensions | ⚠️ | ⚠️ Limited |
-| Enterprise Support | ❌ | ✅ Paid | ✅ | ✅ | ⚠️ | ⚠️ |
-| Documentation | ✅ Good | ✅ Extensive | ✅ Good | ✅ Excellent | ✅ Good | ✅ Good |
-| Active Development | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-
-**Winner**: **JMeter** for ecosystem maturity and community; **K6** for modern documentation.
-
----
-
-## Unique Capabilities Comparison
-
-### What LPS Tool Does Better
-
-1. **Excellent CLI Experience**: Comprehensive command-line interface perfect for automation and CI/CD pipelines
-2. **Cloud-Friendly Architecture**: Native distributed testing via gRPC makes it ideal for cloud deployments without vendor lock-in
-3. **No-Code Burst Testing**: Native DCB/CRB/CB modes for burst+cooldown patterns without scripting
-4. **Declarative Methods**: 15+ built-in methods ($random, $guid, $counter, $timestamp, etc.) without code
-5. **Real-Time Termination with Grace Periods**: Stop tests based on continuous threshold violations
-6. **Watchdog Resource Management**: Auto-pause/resume based on memory, CPU, and connection limits
-7. **Metric Access in Tests**: Use `${Metrics.*}` to make decisions based on prior iteration performance
-8. **Native Environment Management**: First-class support for prod/staging/dev variable overrides
-9. **H2C Support**: HTTP/2 cleartext is well-supported
-10. **Low Learning Curve**: YAML-based with minimal setup for non-programmers
-
-### What Other Tools Do Better
-
-#### JMeter
-- **Protocol Coverage**: JDBC, FTP, LDAP, SMTP, JMS, and 100+ protocols via plugins
-- **GUI**: Visual test design and debugging
-- **Maturity**: 20+ years, battle-tested in enterprises
-- **Ecosystem**: Massive plugin library
-
-#### Gatling
-- **Code-First Approach**: Powerful Scala DSL for complex scenarios
-- **Reports**: Industry-leading HTML reports with detailed breakdowns
-- **Enterprise Features**: Advanced distributed testing, SSO, multi-tenancy
-
-#### K6
-- **Developer Experience**: JavaScript scripting, modern CLI, excellent docs
-- **Cloud-Native**: Seamless cloud execution and monitoring
-- **Performance**: Written in Go, extremely efficient
-- **Thresholds**: Built-in pass/fail criteria
-
-#### Locust
-- **Python Flexibility**: Full Python ecosystem for complex logic
-- **Simplicity**: Easy to learn for Python developers
-- **Custom Protocols**: Write load tests for any protocol
-
-#### Artillery
-- **Simplicity**: YAML for simple cases, JS for complex ones
-- **Modern Web**: Great WebSocket and Socket.io support
-- **Playwright Integration**: Real browser testing
-
----
-
-## Use Case Recommendations
-
-### Choose LPS If:
-- ✅ You need **excellent CLI** for automation and CI/CD integration
-- ✅ You want **cloud-friendly distributed testing** without vendor lock-in
-- ✅ You need **flexible iteration modes** (duration, burst+cooldown, continuous batching) without writing code
-- ✅ You want **YAML-based tests** with minimal learning curve
-- ✅ You need **real-time termination rules** with grace periods
-- ✅ You want tests that **auto-pause** when system resources are constrained
-- ✅ You're testing **HTTP/REST APIs** primarily
-- ✅ You need **metric-driven test logic** (skipIf based on P90, error rates, etc.)
-- ✅ You want **environment management** built-in
-
-### Choose JMeter If:
-- ✅ You need **GUI-based test design**
-- ✅ You're testing **multiple protocols** (JDBC, FTP, JMS, etc.)
-- ✅ You have an existing **enterprise JMeter infrastructure**
-- ✅ You need **extensive plugin ecosystem**
-- ✅ Your team already knows Java/JMeter
-
-### Choose Gatling If:
-- ✅ You want **code-first** approach with Scala
-- ✅ You need **beautiful HTML reports**
-- ✅ You're willing to pay for **enterprise features**
-- ✅ Your team prefers **functional programming**
-
-### Choose K6 If:
-- ✅ Your team uses **JavaScript**
-- ✅ You want **cloud-native** distributed testing
-- ✅ You need **excellent documentation** and DX
-- ✅ You want **modern CLI** and tooling
-- ✅ You're testing **APIs and microservices**
-
-### Choose Locust If:
-- ✅ Your team uses **Python**
-- ✅ You need **maximum flexibility** for custom protocols
-- ✅ You want **simple distributed testing**
-- ✅ You need to write **complex test logic**
-
-### Choose Artillery If:
-- ✅ You need **WebSocket/Socket.io testing**
-- ✅ You want **YAML simplicity** with JS escape hatch
-- ✅ Your team uses **Node.js**
-- ✅ You want **Playwright integration** for browser testing
-
----
-
-## Overall Ratings
-
-### LPS Tool
-**Overall Score: 7.5/10**
-
-| Category | Rating | Notes |
-|----------|--------|-------|
-| Ease of Use | 9/10 | Excellent for non-programmers |
-| Features | 7/10 | Strong for HTTP, limited protocols |
-| Performance | 8/10 | .NET efficiency |
-| Flexibility | 6/10 | YAML-only, no scripting |
-| Maturity | 6/10 | Stable v3.0+ release |
-| Community | 4/10 | Small, growing |
-| Documentation | 8/10 | Good, comprehensive |
-| Innovation | 9/10 | Unique iteration mode, termination rules and variable system|
-
-**Strengths**: Excellent CLI, cloud-friendly distributed testing, burst testing, no-code, watchdog, metric access, termination rules  
-**Weaknesses**: Limited protocols, no GUI, small community
-
----
+# Choosing a Load-Testing Tool: LPS and Alternatives
+
+Reviewed: December 21, 2026.
+
+Choose a tool based on what you need to test, how your team wants to prepare
+tests, and where you want to run them. There is no single winner for every
+workload.
+
+This comparison uses the current LPS source and guides, plus the official
+documentation linked below. It is not a performance benchmark or a pricing
+survey. Features can depend on the version, edition, or additional tools.
+Check your installed version before relying on a feature, especially newer
+distributed workflows.
+
+## At a Glance
+
+| Tool | How you prepare tests | A reason to consider it |
+| --- | --- | --- |
+| **LPS** | Browser Workspace, JSON/YAML plans, and command-line options | You want to prepare HTTP tests visually or through configuration, with ordered requests, workload settings, and test rules together. |
+| **Apache JMeter** | Desktop test-plan editor, with command-line execution for load tests | You need a visual test-plan editor and support for systems beyond HTTP, such as databases or messaging. |
+| **Gatling** | Code-based SDKs, including Java and JavaScript/TypeScript; Enterprise also offers a GUI builder | You want tests maintained as code, or want to evaluate Gatling's Enterprise authoring and execution options. |
+| **Grafana k6** | JavaScript/TypeScript tests, with additional script-generation tools | You want code-based API and browser tests and integration with the Grafana ecosystem. |
+| **Locust** | Python tests, run through a web interface or command line | Your team wants to use Python for request flows and custom behavior. |
+| **Artillery** | YAML, TypeScript, or JavaScript; Playwright for browser scenarios | You want API or browser tests with configurable traffic phases and distributed cloud execution options. |
+
+These are starting points, not exclusive strengths. For example, LPS is not
+the only tool with a GUI, configuration-based tests, distributed execution,
+or rules for stopping a test.
+
+## What Each Tool Offers
+
+### LPS
+
+LPS focuses on HTTP/HTTPS load tests. Its Workspace lets you edit plans, try
+requests, organize tests, run load tests, and review saved results.
+
+- [Rounds and stages](concepts/1.Rounds.md) control client counts and arrivals.
+- [Iteration modes](concepts/3.Iteration_Modes.md) cover request counts,
+  durations, and batches separated by pauses.
+- [Ordered pages](concepts/2.Iterations.md#ordered-pages) keep a user's requests
+  in order. Captured response values can feed later requests.
+- [Before/after actions](articles/Before&AfterExpressions.md),
+  [skip rules](articles/16.SkipIf.md), and [retries](examples/18.Retry.md)
+  control request flow.
+- [Termination and failure rules](examples/17.ExecutionControl.md) stop an
+  iteration or classify its final result.
+- [Watchdog settings](articles/6.WatchDog.md) can delay new requests when the
+  load generator reaches configured resource or connection limits.
+- The [Workspace](articles/20.GUI.md), [metrics dashboard](articles/5.Dashboard.md),
+  and [InfluxDB integration](articles/12.InfluxDBIntegration.md) provide
+  different ways to inspect and retain results.
+
+These features may fit teams that prefer configuration over writing a complete
+test program. They do not prove that LPS is faster, easier, or cheaper for every
+team.
 
 ### Apache JMeter
-**Overall Score: 8.5/10**
 
-| Category | Rating | Notes |
-|----------|--------|-------|
-| Ease of Use | 7/10 | GUI helps, but XML is painful |
-| Features | 10/10 | Unmatched protocol support |
-| Performance | 7/10 | Java overhead |
-| Flexibility | 9/10 | Extensive plugins |
-| Maturity | 10/10 | 20+ years, battle-tested |
-| Community | 10/10 | Huge community |
-| Documentation | 9/10 | Extensive |
-| Innovation | 5/10 | Stable, not cutting-edge |
+JMeter provides a desktop editor for building and debugging test plans, and a
+command-line mode for generating load. Its documented protocols include HTTP,
+JDBC database access, JMS messaging, FTP, LDAP, and mail protocols. It can
+generate HTML reports.
 
-**Strengths**: Protocol coverage, maturity, community, GUI, plugins  
-**Weaknesses**: XML config, heavy resource usage, outdated UX
+JMeter's remote mode controls multiple load generators and collects their
+results. It is not a real browser: recording browser traffic does not mean
+it executes page JavaScript or measures rendering.
 
----
+Sources: [JMeter features](https://jmeter.apache.org/) and
+[remote testing](https://jmeter.apache.org/usermanual/remote-test.html).
 
 ### Gatling
-**Overall Score: 8.0/10**
 
-| Category | Rating | Notes |
-|----------|--------|-------|
-| Ease of Use | 6/10 | Scala learning curve |
-| Features | 8/10 | Strong for HTTP/HTTP2 |
-| Performance | 9/10 | Excellent |
-| Flexibility | 8/10 | Code-first flexibility |
-| Maturity | 8/10 | Well-established |
-| Community | 7/10 | Active, smaller than JMeter |
-| Documentation | 8/10 | Good |
-| Innovation | 7/10 | Modern approach |
+Gatling supports code-based tests through its SDKs; it is not limited to Scala.
+Its protocol documentation covers HTTP, WebSocket, gRPC, and other systems.
+Check the requirements for the protocol and SDK you intend to use.
 
-**Strengths**: Performance, reports, code-first, enterprise features  
-**Weaknesses**: Scala barrier, enterprise costs, fewer protocols
+Gatling Enterprise documents a GUI test builder and execution on managed or
+private infrastructure. Do not assume every Enterprise feature is included
+in the Community edition.
 
----
+Sources: [Gatling documentation](https://docs.gatling.io/) and
+[protocol reference](https://docs.gatling.io/reference/script/).
 
-### K6
-**Overall Score: 8.5/10**
+### Grafana k6
 
-| Category | Rating | Notes |
-|----------|--------|-------|
-| Ease of Use | 8/10 | Great DX |
-| Features | 7/10 | Focused on APIs |
-| Performance | 10/10 | Go-based, very fast |
-| Flexibility | 8/10 | JavaScript flexibility |
-| Maturity | 7/10 | Relatively young |
-| Community | 8/10 | Growing rapidly |
-| Documentation | 10/10 | Excellent |
-| Innovation | 9/10 | Cloud-native, modern |
+k6 supports JavaScript and TypeScript tests, API load testing, and real-browser
+performance testing. Grafana also provides script-generation tools and
+Grafana Cloud k6.
 
-**Strengths**: Performance, DX, docs, cloud-native, JavaScript  
-**Weaknesses**: Limited to HTTP/gRPC/WebSocket, cloud costs
+k6 thresholds can determine pass/fail and can stop a test early with
+`abortOnFail`. Its `delayAbortEval` delays the start of abort evaluation; it
+should not be described as the same behavior as requiring a condition to stay
+true for LPS's entire grace period.
 
----
+Self-hosted distributed execution is available through the k6 Operator on
+Kubernetes. Grafana Cloud is an option, not the only way to run k6.
+
+Sources: [k6 overview](https://grafana.com/docs/k6/latest/),
+[JavaScript and TypeScript support](https://grafana.com/docs/k6/latest/using-k6/javascript-typescript-compatibility-mode/),
+[thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/), and
+[distributed execution](https://grafana.com/docs/k6/latest/set-up/set-up-distributed-k6/).
 
 ### Locust
-**Overall Score: 7.5/10**
 
-| Category | Rating | Notes |
-|----------|--------|-------|
-| Ease of Use | 8/10 | Python simplicity |
-| Features | 7/10 | Extensible |
-| Performance | 7/10 | Python overhead |
-| Flexibility | 9/10 | Full Python power |
-| Maturity | 7/10 | Stable |
-| Community | 7/10 | Active Python community |
-| Documentation | 7/10 | Good |
-| Innovation | 6/10 | Stable evolution |
+Locust defines tests in Python. Its web interface controls runs and displays
+results; tests can also run without the interface.
 
-**Strengths**: Python, simplicity, flexibility, web UI  
-**Weaknesses**: Performance, fewer built-in features
+Locust supports master/worker load generation across processes and machines.
+HTTP clients are provided; testing other systems may require a suitable
+client or custom Python code.
 
----
+Sources: [Locust overview](https://docs.locust.io/en/stable/what-is-locust.html)
+and [distributed execution](https://docs.locust.io/en/stable/running-distributed.html).
 
 ### Artillery
-**Overall Score: 7.0/10**
 
-| Category | Rating | Notes |
-|----------|--------|-------|
-| Ease of Use | 9/10 | YAML + JS hybrid |
-| Features | 7/10 | Good for modern web |
-| Performance | 7/10 | Node.js overhead |
-| Flexibility | 7/10 | JS escape hatch |
-| Maturity | 6/10 | Younger tool |
-| Community | 6/10 | Growing |
-| Documentation | 8/10 | Good |
-| Innovation | 8/10 | WebSocket, Playwright |
+Artillery accepts YAML, TypeScript, and JavaScript test definitions. Its engines
+include HTTP, WebSocket, and Playwright-based real-browser testing.
 
-**Strengths**: Ease of use, WebSocket, Playwright, YAML  
-**Weaknesses**: Smaller ecosystem, limited protocols
+Its distributed execution documentation lists AWS Lambda, AWS Fargate, and
+Azure ACI. Describing it as AWS-only is incorrect. Check the current
+requirements and terms for the execution platform you choose.
 
----
+Sources: [test definitions](https://www.artillery.io/docs/reference/test-script),
+[engines](https://www.artillery.io/docs/reference/engines), and
+[distributed execution](https://www.artillery.io/docs/load-testing-at-scale).
 
-## Conclusion
+## Important LPS Boundaries
 
-**No single tool wins everything.** Each has strengths for different scenarios:
+- **A browser recorder is not a browser load test.** LPS turns recorded traffic
+  into HTTP requests. It does not measure page rendering or run a real browser
+  for each simulated user.
+- **Internal gRPC is not a load-test protocol.** LPS uses gRPC between its
+  distributed components; that does not make it a gRPC service load tester.
+- **Request checks are not load tests.** Workspace **Send request** and
+  **Test sequence** send real requests but do not run the full workload.
+  Use Test sequence when a page depends on an earlier page's captured values.
+- **Check actual traffic, not only configured users.** Response time, pauses,
+  retries, skips, and Watchdog limits affect the requests actually sent.
+- **CI exit codes depend on the command.** Plain `lps run` does not reliably
+  return a nonzero exit code for every failed test. The newer distributed
+  master workflow has different result handling. See the
+  [CI/CD guidance](articles/19.FAQs.md#31-how-can-lps-fit-into-cicd).
+- **Live charts and saved results are different.** Workspace
+  [History](articles/20.GUI.md#review-history) retains recorded run results;
+  it does not replay the live chart timeline. InfluxDB is another option for
+  retaining metrics.
 
-- **For cloud-friendly distributed testing with excellent CLI**: **LPS** and **K6** excel
-- **For HTTP API burst testing without code**: **LPS** is uniquely positioned
-- **For enterprise multi-protocol testing**: **JMeter** remains king
-- **For performance and beautiful reports**: **Gatling** excels
-- **For modern developer experience**: **K6** leads
-- **For Python developers**: **Locust** is the natural choice
-- **For WebSocket/modern web**: **Artillery** shines
+For multi-machine tests, follow the
+[distributed guide](articles/9.DistributedLoadTesting.md). Each LPS executor
+runs the whole plan; configured client counts are not automatically split
+between workers.
 
-**LPS Tool's Innovation**: The termination rules with grace periods, watchdog auto-pause, and native burst patterns are genuinely innovative features not found in other tools. However, it needs to expand protocol support and grow its community to compete at the enterprise level.
+## Licensing and Total Cost
 
-**Fair Assessment**: LPS is an excellent choice for **HTTP/REST API load testing** where you need an **excellent CLI**, **cloud-friendly distributed testing**, **flexible iteration modes**, **intelligent test control**, and **no-code configuration**. Its native distributed architecture makes it ideal for cloud deployments without vendor lock-in. For broader protocol support or managed cloud services, established tools like JMeter, Gatling, or K6 may be better suited.
+LPS's [repository license](https://github.com/mohaidr/LPS/blob/master/License.md)
+includes additional non-commercial terms and requires a separate license for
+commercial use. Do not describe it as unconditionally free for business use
+or as unmodified AGPL. Review the terms applicable to your build before use.
 
-The tool shows promise and fills a niche gap in the market for **declarative, intelligent load testing** without the complexity of scripting.
+Compare total cost rather than subscription prices alone:
 
----
+- Applicable software licenses or service fees.
+- Load-generator machines, network traffic, and storage.
+- Setup, test maintenance, monitoring, and result retention.
+- Support needs and the time spent operating the system.
 
-*This comparison is based on publicly available documentation and features as of November 2025. Tool capabilities evolve rapidly.*
+Self-hosting gives you responsibility for operating the test environment.
+It does not, by itself, prove lower cost. The same applies to self-hosted
+options offered by other tools.
+
+## How to Compare Tools Fairly
+
+1. Use the same authorized target, request data, and expected results.
+2. Match actual work: one journey may contain several requests, and tools
+   can define users, arrivals, and iterations differently.
+3. Use comparable durations, connection settings, pauses, and retry rules.
+4. Record the tool version, extensions, hardware, network, and configuration.
+5. Measure successful and failed requests, response times, and load-generator
+   resource use. Do not rank tools by implementation language.
+6. Check saved results, missing-worker behavior, stopping, and the exact CI
+   command you intend to use.
+7. Compare licensing and operating costs using the measured workload.
+
+Start with a small representative test, then increase load on infrastructure
+you control. This document makes no throughput, setup-time, cost-saving,
+or market-leadership claims.

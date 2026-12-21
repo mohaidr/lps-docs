@@ -159,4 +159,4 @@ rounds:
   `$find(source=$users.Body, ...)`) and prepare data for the next iteration/request.
 - `before`/`after` pair naturally with the [`find`](https://github.com/mohaidr/lps-docs/blob/main/articles/4.Declerative%20Methods.md#find)
   method, but work with any method that stores a `variable=`.
-- See runnable examples in [examples/20.Before.md](https://github.com/mohaidr/lps-docs/blob/main/examples/20.Before.md).
+- See runnable [before and after examples](../examples/20.Before&AfterExpressions.md).
