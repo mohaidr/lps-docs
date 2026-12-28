@@ -24,15 +24,14 @@ See the [v3.0.7.3 release notes](https://github.com/mohaidr/LPS/releases/tag/v3.
 
 ## 🛠️ Quick Install (Recommended)
 
+**Starting with LPS v3.0.7.8, install the [.NET 11 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) before installing or updating LPS.**
+If you are staying on LPS v3.0.7.7, use the [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).
+
 You can now install the **LPS Tool** directly from **NuGet** as a global .NET CLI tool:
 
 ```bash
 dotnet tool install --global lps
 ```
-
-✅ **Requirement:**
-
-Install the [.NET 11 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) before installing LPS as a global tool.
 
 After installation, you can run LPS from anywhere using:
 
